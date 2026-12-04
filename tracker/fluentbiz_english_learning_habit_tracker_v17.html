@@ -280,9 +280,17 @@ function readMonth(key) {
   try { return JSON.parse(localStorage.getItem(storeKey(key)) || "{}"); }
   catch(e) { return {}; }
 }
+// Day numbers are stored without leading zeroes (1–9, not 01–09).
+// Read both formats so entries saved by earlier versions remain visible.
+function readDay(data, day) {
+  const number = Number(day);
+  return data[String(number)] ?? data[pad(number)] ?? [];
+}
 function writeDay(key, ids) {
-  const month = key.slice(0,7), day = key.slice(8);
+  const month = key.slice(0,7), day = String(Number(key.slice(8)));
   const data = readMonth(month);
+  // Remove either representation before writing the canonical day key.
+  delete data[pad(Number(day))];
   if (ids.length) data[day] = ids; else delete data[day];
   localStorage.setItem(storeKey(month), JSON.stringify(data));
   // Keep the earliest recorded activity date in sync with edits.
@@ -352,7 +360,7 @@ function getStreakStats() {
   for (let d = new Date(first); d <= todayDate; d.setDate(d.getDate()+1)) {
     const month = monthKey(d.getFullYear(),d.getMonth());
     const dayData = readMonth(month);
-    const ids = dayData[String(d.getDate())] || [];
+    const ids = readDay(dayData,d.getDate());
     const active = Array.isArray(ids) && ids.length > 0;
 
     if (active) {
@@ -474,7 +482,7 @@ document.getElementById("celebrationDialog").addEventListener("close", () => {
 function checkMilestone() {
   const todayKey = dateKey(today.getFullYear(),today.getMonth(),today.getDate());
   const todayData = readMonth(monthKey(today.getFullYear(),today.getMonth()));
-  const todayIds = todayData[String(today.getDate())] || [];
+  const todayIds = readDay(todayData,today.getDate());
   if (!Array.isArray(todayIds) || todayIds.length === 0) return;
 
   const stats = getStreakStats();
@@ -577,7 +585,7 @@ function renderCalendar() {
   for(let i=0;i<firstDay;i++){const blank=document.createElement("div");blank.className="day empty";cal.append(blank);}
   let activeDays=0, total=0;
   for(let d=1;d<=days;d++){
-    const key=dateKey(viewYear,viewMonth,d), ids=data[String(d)]||[];
+    const key=dateKey(viewYear,viewMonth,d), ids=readDay(data,d);
     if(ids.length){activeDays++;total+=ids.length;}
     const cell=document.createElement("button"); cell.type="button"; cell.className="day";
     if(viewYear===today.getFullYear()&&viewMonth===today.getMonth()&&d===today.getDate())cell.classList.add("today");
@@ -611,7 +619,7 @@ function showTodayEntry() {
   document.getElementById("todayLabel").textContent=labelDate(today.getFullYear(),today.getMonth(),today.getDate());
   const key=dateKey(today.getFullYear(),today.getMonth(),today.getDate());
   const [y,m,d]=key.split("-").map(Number);
-  const saved=readMonth(monthKey(y,m-1))[String(d)]||[];
+  const saved=readDay(readMonth(monthKey(y,m-1)),d);
   todaySelection=new Set(saved);
   renderOptions(document.getElementById("todayOptions"),todaySelection,id=>{
     todaySelection.has(id)?todaySelection.delete(id):todaySelection.add(id);
