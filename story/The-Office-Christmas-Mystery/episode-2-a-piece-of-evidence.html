@@ -58,7 +58,7 @@
       margin: 0 0 10px;
       color: var(--blue);
       font-family: "Alegreya", Georgia, serif;
-      font-size: 16px;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: .08em;
       text-align: center;
@@ -141,6 +141,44 @@
     }
 
     .nav-button:focus-visible { outline: 3px solid var(--teal); outline-offset: 4px; }
+    
+    .share-invitation {
+      margin: 40px auto 20px;
+      padding: 24px;
+      max-width: 650px;
+      text-align: center;
+      background: #eaf2fb;
+      border-radius: 12px;
+      color: #07346b;
+    }
+
+    .share-invitation p {
+      margin: 8px 0;
+      line-height: 1.6;
+    }
+
+    .share-button {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 10px 24px;
+      background: #07346b;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .share-button:hover {
+      background: #297fd5;
+    }
+
+    .copy-confirmation {
+      color: #326067;
+      font-weight: 600;
+      min-height: 24px;
+    }
 
     @media (max-width: 640px) {
       body { font-size: 19px; }
@@ -162,7 +200,7 @@
       <div class="top-accent" aria-hidden="true"></div>
       <div class="content">
         <p class="eyebrow">The Office Christmas Mystery</p>
-        <h1>🎄 Episode 2<br>A Piece of Evidence</h1>
+        <h1>Episode 2:<br>🎄 A Piece of Evidence 🏷️</h1>
 
         <img
           class="hero-image"
@@ -201,5 +239,27 @@
       </div>
     </article>
   </main>
+  <div class="share-invitation">
+    <p><strong>Enjoying the story?</strong></p>
+    <p>Know someone who might enjoy it too? Share the link with them so they can sign up and receive all five episodes by email.</p>
+    <button class="share-button" onclick="copyStoryLink()">
+      🎄 Share the story
+    </button>
+    <p id="copy-confirmation" class="copy-confirmation" aria-live="polite"></p>
+  </div>
+  <script>
+  function copyStoryLink() {
+    const link = "https://fluentbiz.it/story/The-Office-Christmas-Mystery/office-christmas-mystery-landing-page.html";
+    navigator.clipboard.writeText(link)
+      .then(() => {
+        document.getElementById("copy-confirmation").textContent =
+          "Link copied! You can now share it with someone.";
+      })
+      .catch(() => {
+        document.getElementById("copy-confirmation").textContent =
+          "Sorry, the link couldn't be copied. Please copy the page address from your browser.";
+      });
+    }
+  </script>
 </body>
 </html>
