@@ -5,10 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Sign up to receive The Office Christmas Mystery, a short story for English learners, delivered in five daily episodes.">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+  <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DRYL4NPMJK"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-DRYL4NPMJK');
+    </script>
   <title>The Office Christmas Mystery: A short story for English learners</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '783478537677940');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=783478537677940&ev=PageView&noscript=1"
+    /></noscript>
+  <!-- End Meta Pixel Code -->
   <style>
     :root {
       --navy: #07346b;
@@ -428,6 +453,42 @@
 <!-- END - We recommend to place the above code where you want the form in your website html  -->
 
   </main>
+<!-- Meta Lead Event Tracking -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const successMessage = document.getElementById('success-message');
+  const formContainer = document.getElementById('sib-form-container');
+
+  if (!successMessage || !formContainer) return;
+
+  let leadTracked = false;
+
+  function checkSuccessfulSubmission() {
+    const style = window.getComputedStyle(successMessage);
+
+    const isVisible =
+      style.display !== 'none' &&
+      style.visibility !== 'hidden' &&
+      successMessage.getClientRects().length > 0;
+
+    if (isVisible && !leadTracked && typeof fbq === 'function') {
+      fbq('track', 'Lead');
+      leadTracked = true;
+    }
+  }
+
+  const observer = new MutationObserver(checkSuccessfulSubmission);
+
+  observer.observe(formContainer, {
+    attributes: true,
+    childList: true,
+    subtree: true
+  });
+
+  checkSuccessfulSubmission();
+});
+</script>
+<!-- End Meta Lead Event Tracking -->
 </body>
 <!-- START - We recommend to place the below code in footer or bottom of your website html  -->
 <script>
