@@ -453,43 +453,7 @@
 <!-- END - We recommend to place the above code where you want the form in your website html  -->
 
   </main>
-<!-- Meta Lead Event Tracking -->
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  const successMessage = document.getElementById('success-message');
-  const formContainer = document.getElementById('sib-form-container');
 
-  if (!successMessage || !formContainer) return;
-
-  let leadTracked = false;
-
-  function checkSuccessfulSubmission() {
-    const style = window.getComputedStyle(successMessage);
-
-    const isVisible =
-      style.display !== 'none' &&
-      style.visibility !== 'hidden' &&
-      successMessage.getClientRects().length > 0;
-
-    if (isVisible && !leadTracked && typeof fbq === 'function') {
-      fbq('track', 'Lead');
-      leadTracked = true;
-    }
-  }
-
-  const observer = new MutationObserver(checkSuccessfulSubmission);
-
-  observer.observe(formContainer, {
-    attributes: true,
-    childList: true,
-    subtree: true
-  });
-
-  checkSuccessfulSubmission();
-});
-</script>
-<!-- End Meta Lead Event Tracking -->
-</body>
 <!-- START - We recommend to place the below code in footer or bottom of your website html  -->
 <script>
   window.REQUIRED_CODE_ERROR_MESSAGE = 'Please choose a country code';
@@ -547,4 +511,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <!-- END - We recommend to place the above code in footer or bottom of your website html  -->
 
 <!-- End Brevo Form -->
+
+</body>
+
 </html>
